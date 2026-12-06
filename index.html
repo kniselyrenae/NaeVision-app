@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NaeVision — Free Classic Movies &amp; Trailers</title>
+    <meta
+      name="description"
+      content="NaeVision: free public-domain classic movies that play in full, plus trailers for newer favorites. No card, no subscription — just press play."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="#" id="logo-home">Nae<span>Vision</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-tab active" data-view="browse" type="button">
+          Browse
+        </button>
+        <button class="nav-tab" data-view="reels" type="button">Reels</button>
+        <button class="nav-tab" data-view="mylist" type="button">
+          My List <span id="mylist-count"></span>
+        </button>
+      </nav>
+      <div class="header-spacer"></div>
+      <label class="search-box">
+        <span aria-hidden="true">&#128269;</span>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search movies &amp; trailers"
+          aria-label="Search movies and trailers"
+        />
+      </label>
+      <button class="account-btn" id="account-btn" type="button">Log in</button>
+    </header>
+
+    <main>
+      <!-- ============ BROWSE ============ -->
+      <section class="view active" id="view-browse">
+        <div class="hero" id="hero">
+          <img
+            class="hero-backdrop"
+            id="hero-backdrop"
+            src="night-of-the-living-dead.jpg"
+            alt=""
+            onerror="this.style.display = 'none'"
+          />
+          <div class="hero-content">
+            <p class="hero-kicker">
+              Featured classic &middot; Free to watch in full
+            </p>
+            <h1 class="hero-title">Night of the Living Dead</h1>
+            <p class="hero-meta">
+              <b>1968</b> &middot; Horror &middot; 96 min &middot; Directed by
+              George A. Romero
+            </p>
+            <p class="hero-synopsis">
+              Seven strangers barricade themselves in a farmhouse while the dead
+              rise outside. The film that invented the modern zombie movie —
+              public domain, free to watch in full.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-play" id="hero-play" type="button">
+                &#9654; Play Movie
+              </button>
+              <button class="btn btn-ghost" id="hero-info" type="button">
+                More Info
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="search-results" hidden>
+          <h2 class="section-head">Search results</h2>
+          <p class="section-sub" id="search-results-sub"></p>
+          <div class="mylist-grid" id="search-results-grid"></div>
+        </div>
+
+        <div id="browse-rows"></div>
+      </section>
+
+      <!-- ============ REELS ============ -->
+      <section class="view" id="view-reels">
+        <h2 class="section-head">Reels</h2>
+        <p class="section-sub">
+          Trailers for the newer favorites — tap play and enjoy the preview.
+          Full movies here are the public-domain classics on Browse.
+        </p>
+        <div id="reels-feed"></div>
+      </section>
+
+      <!-- ============ MY LIST ============ -->
+      <section class="view" id="view-mylist">
+        <h2 class="section-head">My List</h2>
+        <p class="section-sub" id="mylist-sub">
+          Everything you saved, in one place.
+        </p>
+        <div class="mylist-grid" id="mylist-grid"></div>
+        <div class="empty-state" id="mylist-empty" hidden>
+          <b>Your list is empty.</b><br />
+          Tap &ldquo;+ My List&rdquo; on any movie or trailer and it will show
+          up here.
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ PLAYER MODAL ============ -->
+    <div
+      class="modal-backdrop"
+      id="player-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Video player"
+    >
+      <div class="modal player-modal">
+        <button
+          class="modal-close"
+          id="player-close"
+          type="button"
+          aria-label="Close player"
+        >
+          &times;
+        </button>
+        <div class="player-frame-wrap" id="player-frame-wrap"></div>
+        <div class="player-bar">
+          <div>
+            <p class="player-title" id="player-title"></p>
+            <p class="player-note" id="player-note"></p>
+          </div>
+          <button class="btn btn-ghost" id="player-close-btn" type="button">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ DETAILS MODAL ============ -->
+    <div
+      class="modal-backdrop"
+      id="details-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Movie details"
+    >
+      <div class="modal">
+        <button
+          class="modal-close"
+          id="details-close"
+          type="button"
+          aria-label="Close details"
+        >
+          &times;
+        </button>
+        <div class="modal-body" id="details-body"></div>
+      </div>
+    </div>
+
+    <!-- ============ ACCOUNT MODAL ============ -->
+    <div
+      class="modal-backdrop"
+      id="account-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Account"
+    >
+      <div class="modal">
+        <button
+          class="modal-close"
+          id="account-close"
+          type="button"
+          aria-label="Close account"
+        >
+          &times;
+        </button>
+        <div class="modal-body">
+          <h2 id="account-title">Your free RenaeFlix account</h2>
+          <p>
+            No card, no subscription. Your account just saves your My List so it
+            follows you.
+          </p>
+          <div id="account-forms">
+            <div class="account-tabs">
+              <button
+                class="account-tab active"
+                data-mode="login"
+                type="button"
+              >
+                Log in
+              </button>
+              <button class="account-tab" data-mode="create" type="button">
+                Create free account
+              </button>
+            </div>
+            <form id="account-form" novalidate>
+              <div class="field">
+                <label for="account-email">Email</label>
+                <input
+                  type="email"
+                  id="account-email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="account-password">Password</label>
+                <input
+                  type="password"
+                  id="account-password"
+                  placeholder="Choose a password"
+                  autocomplete="current-password"
+                  minlength="4"
+                  required
+                />
+              </div>
+              <p class="form-error" id="account-error"></p>
+              <button
+                class="btn btn-play wide-btn"
+                id="account-submit"
+                type="submit"
+              >
+                Log in
+              </button>
+            </form>
+            <p class="form-note">
+              Demo account: your email and password are stored only in this
+              browser (localStorage). Nothing is sent to a server.
+            </p>
+          </div>
+          <div id="account-logged-in" hidden>
+            <p id="account-welcome"></p>
+            <button class="btn btn-play wide-btn" id="logout-btn" type="button">
+              Log out
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <footer class="site-footer">
+      <b>RenaeFlix</b> — free classic movies, streamed from the Internet
+      Archive, and trailers from YouTube.<br />
+      The 15 classics on Browse are public-domain films and play in full. Newer
+      titles appear as trailers only. Your My List and free account are stored
+      only in this browser.
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
